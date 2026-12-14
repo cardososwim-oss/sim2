@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIM 2 · DANAT</title>
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="SIM 2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  html,body{margin:0;height:100%;background:#111111;overflow:hidden}
+  iframe{position:fixed;top:env(safe-area-inset-top);left:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#111111}
+  #reserva{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:600 15px/1.4 Montserrat,system-ui,sans-serif;color:#fff;text-align:center;padding:24px}
+  #reserva img{width:96px;height:96px;border-radius:22px}
+  #reserva a{color:#fff;background:#D62828;padding:12px 22px;border-radius:999px;text-decoration:none;display:none}
+  #reserva.falhou a{display:inline-block}
+</style>
+</head>
+<body>
+<div id="reserva">
+  <img src="icon-192.png" alt="DANAT">
+  <div id="msg">Abrindo o SIM 2…</div>
+  <a href="https://script.google.com/macros/s/AKfycbxQoteOxGt4x_mzEZDatrYJb-qqOYMOxwUuqjMoyKXKURLOCmJsPDQ9_4ZQd3JIB1j6/exec" target="_blank" rel="noopener">Abrir no navegador</a>
+</div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbxQoteOxGt4x_mzEZDatrYJb-qqOYMOxwUuqjMoyKXKURLOCmJsPDQ9_4ZQd3JIB1j6/exec" title="SIM 2" allow="clipboard-write; camera" style="visibility:hidden"></iframe>
+<script>
+  var f=document.getElementById('app'),r=document.getElementById('reserva'),ok=false;
+  f.addEventListener('load',function(){ok=true;f.style.visibility='visible';});
+  setTimeout(function(){if(!ok){r.className='falhou';document.getElementById('msg').textContent='O SIM 2 está demorando para abrir.';}},15000);
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
